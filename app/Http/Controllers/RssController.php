@@ -154,7 +154,9 @@ class RssController extends Controller
 
 
         $rss = View::make($view, compact('items'));
-        return response($rss, 200)->header('Content-Type', 'application/xml')
+        return response($rss, 200)
+                ->header('Content-Type', 'application/xml')
+                ->header('X-Robots-Tag', 'noindex, follow')
                 ->header('Cache-Control', 'public, max-age=300');;
     }
 
