@@ -14,6 +14,23 @@
     $arrImgDimension=\App\Helpers\Helper::getImageDimensions($image);
     $image_width=$arrImgDimension["width"] ?? "1200";
     $image_height=$arrImgDimension["height"] ?? "675";
+    /************  $articleBody **********************/
+    $articleBody=$article['info'];
+    $articleBody = preg_replace(
+        '/<!--.*?-->/s',
+        '',
+        $articleBody
+    );
+    $articleBody = strip_tags($articleBody);
+    $articleBody = html_entity_decode(
+        $articleBody,
+        ENT_QUOTES | ENT_HTML5,
+        'UTF-8'
+    );
+    $articleBody = trim(
+        preg_replace('/\s+/u', ' ', $articleBody)
+    );
+    /**********************************/
     $jsonLdArticle= [
             "@context" => "https://schema.org",
             "@type" => "NewsArticle",
@@ -63,7 +80,7 @@
                 "name" => $article['countries']['pays']
             ],
 
-            "articleBody" => $article['info'],
+            "articleBody" => $articleBody,
 
             "interactionStatistic" => [
                 [
